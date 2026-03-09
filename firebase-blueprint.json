@@ -1,0 +1,110 @@
+{
+    "entities": {
+      "User": {
+        "title": "User Profile",
+        "description": "Stores golfer profile information and aggregated stats.",
+        "type": "object",
+        "properties": {
+          "uid": { "type": "string" },
+          "displayName": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "photoURL": { "type": "string" },
+          "handicap": { "type": "number" },
+          "ghinId": { "type": "string" },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "fir": { "type": "number" },
+              "gir": { "type": "number" },
+              "putts": { "type": "number" },
+              "ballsLost": { "type": "number" },
+              "upAndDowns": { "type": "number" },
+              "totalRounds": { "type": "number" }
+            }
+          }
+        },
+        "required": ["uid", "displayName", "email"]
+      },
+      "Round": {
+        "title": "Golf Round",
+        "description": "Stores details of a single golf round.",
+        "type": "object",
+        "properties": {
+          "userId": { "type": "string" },
+          "courseName": { "type": "string" },
+          "date": { "type": "string", "format": "date-time" },
+          "totalScore": { "type": "number" },
+          "holes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hole": { "type": "number" },
+                "par": { "type": "number" },
+                "strokes": { "type": "number" },
+                "putts": { "type": "number" },
+                "fir": { "type": "boolean" },
+                "gir": { "type": "boolean" },
+                "upAndDown": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "required": ["userId", "courseName", "date"]
+      },
+      "PracticeSession": {
+        "title": "Practice Session",
+        "description": "Stores details of a practice session.",
+        "type": "object",
+        "properties": {
+          "userId": { "type": "string" },
+          "type": { "type": "string" },
+          "duration": { "type": "string" },
+          "location": { "type": "string" },
+          "date": { "type": "string", "format": "date-time" },
+          "notes": { "type": "string" }
+        },
+        "required": ["userId", "type", "date"]
+      },
+      "Leaderboard": {
+        "title": "Leaderboard Room",
+        "description": "Stores real-time leaderboard data for a group.",
+        "type": "object",
+        "properties": {
+          "roomId": { "type": "string" },
+          "gameMode": { "type": "string" },
+          "players": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "displayName": { "type": "string" },
+                "totalScore": { "type": "number" },
+                "thru": { "type": "number" }
+              }
+            }
+          }
+        },
+        "required": ["roomId", "gameMode"]
+      }
+    },
+    "firestore": {
+      "/users/{userId}": {
+        "schema": "User",
+        "description": "User profile document."
+      },
+      "/rounds/{roundId}": {
+        "schema": "Round",
+        "description": "Individual round records."
+      },
+      "/practice/{sessionId}": {
+        "schema": "PracticeSession",
+        "description": "Practice session records."
+      },
+      "/leaderboards/{roomId}": {
+        "schema": "Leaderboard",
+        "description": "Group leaderboard rooms."
+      }
+    }
+  }
+  

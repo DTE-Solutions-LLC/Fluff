@@ -1,0 +1,46 @@
+type User @table {
+  displayName: String!
+  userType: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Lesson @table {
+  coach: User!
+  student: User!
+  date: Date!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  status: String!
+  createdAt: Timestamp!
+  notes: String
+  location: String
+}
+
+type PerformanceMetric @table {
+  lesson: Lesson!
+  metricName: String!
+  value: Float!
+  unit: String!
+  recordedAt: Timestamp!
+  comments: String
+}
+
+type Drill @table {
+  coach: User!
+  name: String!
+  description: String!
+  createdAt: Timestamp!
+  instructions: String
+  videoUrl: String
+}
+
+type StudentDrill @table {
+  student: User!
+  drill: Drill!
+  assignedAt: Timestamp!
+  isCompleted: Boolean!
+  completedAt: Timestamp
+  studentNotes: String
+}

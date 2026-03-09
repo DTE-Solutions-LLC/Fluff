@@ -1,0 +1,6 @@
+{
+    "name": "Caddie Fluff",
+    "description": "The ultimate golf assistant for high school to amateur pros. GPS range tracking, AI swing analysis, real-time group leaderboards, and detailed stat tracking.",
+    "requestFramePermissions": ["camera", "microphone", "geolocation"]
+  }
+  
